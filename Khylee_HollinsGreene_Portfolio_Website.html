@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khylee Hollins-Greene — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3EFE4;
+    --paper-line:#d9d2bf;
+    --navy:#173350;
+    --navy-deep:#0f2438;
+    --ink:#22282c;
+    --copper:#B5651D;
+    --copper-soft:#c98a4f;
+    --grid:#c9cfd3;
+    --bg:var(--paper);
+    --fg:var(--ink);
+    --line:var(--navy);
+    --panel:#ffffff;
+    --panel-line:var(--paper-line);
+    --accent:var(--copper);
+    --sub:#5b6670;
+    --transition-speed:.55s;
+  }
+  html[data-mode="blueprint"]{
+    --bg:var(--navy-deep);
+    --fg:#eaf1f7;
+    --line:#bcd6e8;
+    --panel:#193a58;
+    --panel-line:#2c5476;
+    --accent:#f2b25c;
+    --sub:#9fbfd6;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:'IBM Plex Sans', sans-serif;
+    transition: background var(--transition-speed) ease, color var(--transition-speed) ease;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 36px 36px;
+    background-attachment: fixed;
+    opacity:0;
+  }
+  html[data-mode="blueprint"] body{
+    background-image:
+      linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  body.ready{opacity:1; transition: opacity .4s ease, background var(--transition-speed) ease, color var(--transition-speed) ease;}
+
+  .wrap{max-width:980px; margin:0 auto; padding:28px 24px 80px;}
+
+  h1,h2,h3{
+    font-family:'Big Shoulders Display', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    margin:0;
+  }
+
+  /* ---------- Title block ---------- */
+  .titleblock{
+    border:2px solid var(--line);
+    display:grid;
+    grid-template-columns: 1.6fr 1fr;
+    background:var(--panel);
+    transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease;
+  }
+  .titleblock-main{
+    padding:26px 26px 20px;
+    border-right:2px solid var(--line);
+  }
+  .titleblock-main .name{
+    font-size:clamp(34px,6vw,56px);
+    font-weight:800;
+    color:var(--line);
+    line-height:1;
+  }
+  .titleblock-main .role{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.08em;
+    color:var(--sub);
+    margin-top:8px;
+    text-transform:uppercase;
+  }
+  .titleblock-main .about{
+    margin-top:16px;
+    max-width:520px;
+    font-size:15px;
+    line-height:1.55;
+    color:var(--fg);
+  }
+  .titleblock-meta{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+  }
+  .titleblock-meta div{
+    padding:10px 14px;
+    border-bottom:1px solid var(--panel-line);
+    border-right:1px solid var(--panel-line);
+  }
+  .titleblock-meta div:nth-child(even){border-right:none;}
+  .titleblock-meta label{
+    display:block;
+    color:var(--sub);
+    font-size:10px;
+    letter-spacing:0.08em;
+    margin-bottom:4px;
+  }
+  .titleblock-meta a{color:var(--accent); text-decoration:none; border-bottom:1px dotted var(--accent);}
+
+  /* ---------- Mode toggle ---------- */
+  .modebar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    margin:14px 0 22px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    color:var(--sub);
+  }
+  .toggle{
+    display:flex;
+    border:2px solid var(--line);
+    border-radius:3px;
+    overflow:hidden;
+    cursor:pointer;
+    user-select:none;
+  }
+  .toggle span{
+    padding:7px 14px;
+    text-transform:uppercase;
+    transition: background var(--transition-speed) ease, color var(--transition-speed) ease;
+  }
+  .toggle span.active{
+    background:var(--line);
+    color:var(--bg);
+  }
+
+  /* ---------- Section framing (dimension-line style) ---------- */
+  .sheet{margin-top:52px;}
+  .sheet-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:18px;
+  }
+  .sheet-head .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--accent);
+    border:1px solid var(--accent);
+    padding:2px 8px;
+    border-radius:2px;
+    white-space:nowrap;
+  }
+  .sheet-head h2{
+    font-size:26px;
+    color:var(--line);
+    flex-shrink:0;
+  }
+  .dim-line{
+    flex:1;
+    height:1px;
+    background:
+      repeating-linear-gradient(to right, var(--panel-line) 0 6px, transparent 6px 12px);
+    position:relative;
+    top:1px;
+  }
+
+  /* ---------- Skills ---------- */
+  .spec-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--panel-line);
+    border:1px solid var(--panel-line);
+  }
+  .spec-cell{
+    background:var(--panel);
+    padding:16px 18px;
+    transition: background var(--transition-speed) ease;
+  }
+  .spec-cell label{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    color:var(--accent);
+    margin-bottom:8px;
+  }
+  .spec-cell ul{margin:0; padding:0; list-style:none;}
+  .spec-cell li{
+    font-size:14px;
+    padding:3px 0;
+    color:var(--fg);
+    border-bottom:1px dotted var(--panel-line);
+  }
+  .spec-cell li:last-child{border-bottom:none;}
+
+  /* ---------- Revision history (experience) ---------- */
+  .rev-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+  }
+  .rev-table th{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    text-align:left;
+    color:var(--sub);
+    border-bottom:2px solid var(--line);
+    padding:6px 10px;
+  }
+  .rev-table td{
+    padding:12px 10px;
+    border-bottom:1px solid var(--panel-line);
+    vertical-align:top;
+  }
+  .rev-table td.rev{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--accent);
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .rev-table td.date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--sub);
+    white-space:nowrap;
+  }
+  .rev-table td.role{font-weight:600;}
+  .rev-table td.desc{color:var(--fg); line-height:1.5;}
+  .rev-table tr:hover td{background:var(--panel);}
+
+  /* ---------- Project sheets ---------- */
+  .project{
+    display:grid;
+    grid-template-columns:280px 1fr;
+    gap:0;
+    border:1px solid var(--panel-line);
+    background:var(--panel);
+    transition: background var(--transition-speed) ease;
+  }
+  .project + .project{margin-top:24px;}
+  .project-art{
+    padding:18px;
+    border-right:1px solid var(--panel-line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .project-art svg{width:100%; height:auto; stroke:var(--line); color:var(--line);}
+  .project-body{padding:20px 24px;}
+  .project-body h3{font-size:20px; color:var(--line); margin-bottom:6px;}
+  .project-body .meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--sub);
+    letter-spacing:0.05em;
+    margin-bottom:12px;
+  }
+  .project-body ul{margin:0; padding-left:18px;}
+  .project-body li{font-size:14px; line-height:1.6; margin-bottom:6px;}
+  .project-body li.todo{
+    color:var(--accent);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    list-style:none;
+    margin-left:-18px;
+    margin-top:10px;
+    border-top:1px dashed var(--panel-line);
+    padding-top:8px;
+  }
+
+  /* ---------- Leadership chips ---------- */
+  .chiprow{display:flex; flex-wrap:wrap; gap:12px;}
+  .chip{
+    border:1px solid var(--panel-line);
+    background:var(--panel);
+    padding:14px 18px;
+    flex:1 1 260px;
+    transition: background var(--transition-speed) ease;
+  }
+  .chip .org{font-weight:600; color:var(--line); font-size:15px;}
+  .chip .role{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--sub); margin:4px 0 8px;}
+  .chip p{font-size:13.5px; line-height:1.5; margin:0;}
+  .chip .stat{color:var(--accent); font-weight:600;}
+
+  /* ---------- Footer titleblock ---------- */
+  footer{
+    margin-top:60px;
+    border:2px solid var(--line);
+    background:var(--panel);
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 22px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--sub);
+    letter-spacing:0.06em;
+  }
+  footer a{color:var(--accent); text-decoration:none;}
+
+  @media (max-width:680px){
+    .titleblock{grid-template-columns:1fr;}
+    .titleblock-main{border-right:none; border-bottom:2px solid var(--line);}
+    .spec-grid{grid-template-columns:1fr;}
+    .project{grid-template-columns:1fr;}
+    .project-art{border-right:none; border-bottom:1px solid var(--panel-line);}
+    .rev-table{font-size:12.5px;}
+  }
+
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="titleblock">
+    <div class="titleblock-main">
+      <div class="name">Khylee<br>Hollins-Greene</div>
+      <div class="role">Mechanical Engineering · Electrical Engineering Minor · Innovation, Product Design &amp; Entrepreneurship Certificate</div>
+      <p class="about">Mechanical engineering student at the University of Pittsburgh building hands-on range across fabrication, structural analysis, and rapid prototyping — currently researching self-folding polymers in the Bedewy NanoProduct Lab, interning in Pitt's Makerspace, and shipping projects that run from a solar-powered rover to a load-bearing bridge model.</p>
+    </div>
+    <div class="titleblock-meta">
+      <div><label>Institution</label>Univ. of Pittsburgh</div>
+      <div><label>Grad. Date</label>May 2028</div>
+      <div><label>Email</label><a href="mailto:khh24@pitt.edu">khh24@pitt.edu</a></div>
+      <div><label>Phone</label>774-223-2669</div>
+      <div><label>LinkedIn</label><a href="https://www.linkedin.com/in/khylee-hollins/" target="_blank" rel="noopener">/in/khylee-hollins</a></div>
+      <div><label>Portfolio</label><a href="https://khyleehollinsgreene.github.io" target="_blank" rel="noopener">khyleehollinsgreene.github.io</a></div>
+    </div>
+  </div>
+
+  <div class="modebar">
+    <span>VIEW MODE</span>
+    <div class="toggle" id="modeToggle" role="button" tabindex="0" aria-label="Toggle between sheet and blueprint view">
+      <span id="opt-sheet" class="active">Sheet</span><span id="opt-blueprint">Blueprint</span>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <section class="sheet">
+    <div class="sheet-head"><span class="tag">01</span><h2>Specification</h2><div class="dim-line"></div></div>
+    <div class="spec-grid">
+      <div class="spec-cell">
+        <label>Design &amp; Fabrication</label>
+        <ul><li>SolidWorks</li><li>FDM 3D Printing</li><li>CNC Routing</li><li>Laser Cutting</li><li>Soldering</li><li>Laser Micromachining (Keyence MD-T)</li></ul>
+      </div>
+      <div class="spec-cell">
+        <label>Programming &amp; Analysis</label>
+        <ul><li>MATLAB</li><li>Excel</li><li>C</li><li>LaTeX</li></ul>
+      </div>
+      <div class="spec-cell">
+        <label>Software</label>
+        <ul><li>Microsoft Office Suite</li><li>Adobe Creative Suite</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE / REVISION HISTORY -->
+  <section class="sheet">
+    <div class="sheet-head"><span class="tag">02</span><h2>Revision History</h2><div class="dim-line"></div></div>
+    <table class="rev-table">
+      <thead><tr><th>Rev</th><th>Date</th><th>Role</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="rev">A</td>
+          <td class="date">Jan 2025–<br>Present</td>
+          <td class="role">Fabrication Intern<br><span style="color:var(--sub); font-weight:400; font-size:12px;">Pitt Makerspace</span></td>
+          <td class="desc">Support 50+ students weekly on 3D printers, laser cutters, and CNC routers; train on safety standards; help prototype mechanical and electronic components.</td>
+        </tr>
+        <tr>
+          <td class="rev">B</td>
+          <td class="date">Jul–Aug<br>2025</td>
+          <td class="role">Summer Academy Mentor<br><span style="color:var(--sub); font-weight:400; font-size:12px;">Pitt Excel</span></td>
+          <td class="desc">Mentored 20 incoming first-generation and minority engineering students; led small-group sessions on teamwork and Calculus I fundamentals.</td>
+        </tr>
+        <tr>
+          <td class="rev">C</td>
+          <td class="date">May 2025–<br>May 2026</td>
+          <td class="role">Publications &amp; PR Chair<br><span style="color:var(--sub); font-weight:400; font-size:12px;">NSBE</span></td>
+          <td class="desc">Designed and published newsletters, flyers, and digital media that enhanced member engagement and promoted chapter initiatives.</td>
+        </tr>
+        <tr>
+          <td class="rev">D</td>
+          <td class="date">May 2025–<br>Present</td>
+          <td class="role">Social Media Manager<br><span style="color:var(--sub); font-weight:400; font-size:12px;">SHPE</span></td>
+          <td class="desc">Manage content calendars and performance spreadsheets; grew follower engagement and audience 13.6% in three months.</td>
+        </tr>
+        <tr>
+          <td class="rev">E</td>
+          <td class="date">May 2026–<br>Present</td>
+          <td class="role">Secretary<br><span style="color:var(--sub); font-weight:400; font-size:12px;">NSBE</span></td>
+          <td class="desc">Manage meeting minutes, chapter communications, and records; organize chapter events and coordinate logistics with the executive board.</td>
+        </tr>
+        <tr>
+          <td class="rev">F</td>
+          <td class="date">Jun 2026–<br>Present</td>
+          <td class="role">Undergraduate Research Assistant<br><span style="color:var(--sub); font-weight:400; font-size:12px;">Bedewy NanoProduct Lab</span></td>
+          <td class="desc">Research self-folding polymer structures under the MEMS FIRE summer research program; continuing into Fall 2026.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="sheet">
+    <div class="sheet-head"><span class="tag">03</span><h2>Project Sheets</h2><div class="dim-line"></div></div>
+
+    <div class="project">
+      <div class="project-art">
+        <svg viewBox="0 0 240 140" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+          <line x1="40" y1="90" x2="150" y2="90"/>
+          <line x1="60" y1="90" x2="60" y2="70" stroke-dasharray="3 4"/>
+          <line x1="100" y1="90" x2="100" y2="70" stroke-dasharray="3 4"/>
+          <path d="M150 90 C 170 90, 185 78, 190 60" />
+          <line x1="185" y1="30" x2="190" y2="60"/>
+          <line x1="178" y1="34" x2="185" y2="30"/>
+          <line x1="192" y1="38" x2="185" y2="30"/>
+          <circle cx="190" cy="60" r="4"/>
+        </svg>
+      </div>
+      <div class="project-body">
+        <h3>Self-Folding Polymer Research</h3>
+        <div class="meta">JUN 2026–PRESENT · MEMS FIRE · BEDEWY NANOPRODUCT LAB</div>
+        <ul>
+          <li>Researched self-folding polymer structures activated by localized exposure to a green laser using a Keyence MD-T laser processing system.</li>
+          <li>Authored a research paper and presented findings to the lab and program cohort.</li>
+          <li>Continuing the research into the Fall 2026 semester.</li>
+          <li class="todo">→ Drop in your paper title, presentation venue, and next research question once finalized.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-art">
+        <svg viewBox="0 0 240 140" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="60" y="55" width="120" height="35" rx="4"/>
+          <line x1="60" y1="70" x2="180" y2="70"/>
+          <rect x="82" y="30" width="76" height="26" rx="2"/>
+          <line x1="82" y1="43" x2="158" y2="43"/>
+          <line x1="106" y1="30" x2="106" y2="56"/>
+          <line x1="130" y1="30" x2="130" y2="56"/>
+          <line x1="154" y1="30" x2="154" y2="56"/>
+          <circle cx="80" cy="100" r="16"/>
+          <circle cx="160" cy="100" r="16"/>
+          <circle cx="80" cy="100" r="4"/>
+          <circle cx="160" cy="100" r="4"/>
+          <line x1="170" y1="55" x2="192" y2="24"/>
+          <circle cx="194" cy="20" r="3"/>
+        </svg>
+      </div>
+      <div class="project-body">
+        <h3>Solar-Powered Mars Rover</h3>
+        <div class="meta">SEP–DEC 2025 · MECHANICAL + ELECTRICAL INTEGRATION</div>
+        <ul>
+          <li>Designed and built a solar-powered rover optimized for speed, energy efficiency, and obstacle navigation within strict size and power constraints.</li>
+          <li>Prototyped, assembled, and troubleshot drivetrain, gear ratio, and chassis components to improve performance and reliability.</li>
+          <li>Coordinated timelines and integration across a cross-functional team spanning mechanical and electrical subsystems.</li>
+          <li>Presented design iterations and performance results to faculty and peers.</li>
+          <li class="todo">→ Drop in your final speed/efficiency numbers or competition placement here once you have them.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-art">
+        <svg viewBox="0 0 240 140" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+          <line x1="20" y1="105" x2="220" y2="105"/>
+          <line x1="20" y1="105" x2="60" y2="60"/>
+          <line x1="60" y1="60" x2="100" y2="105"/>
+          <line x1="60" y1="60" x2="100" y2="60"/>
+          <line x1="100" y1="60" x2="100" y2="105"/>
+          <line x1="100" y1="60" x2="140" y2="105"/>
+          <line x1="100" y1="60" x2="140" y2="60"/>
+          <line x1="140" y1="60" x2="140" y2="105"/>
+          <line x1="140" y1="60" x2="180" y2="105"/>
+          <line x1="140" y1="60" x2="180" y2="60"/>
+          <line x1="180" y1="60" x2="220" y2="105"/>
+          <line x1="180" y1="60" x2="180" y2="105"/>
+          <line x1="10" y1="112" x2="230" y2="112" stroke-dasharray="3 4"/>
+        </svg>
+      </div>
+      <div class="project-body">
+        <h3>Statics Bridge Project</h3>
+        <div class="meta">SEP–DEC 2025 · STRUCTURAL ANALYSIS &amp; DESIGN</div>
+        <ul>
+          <li>Led structural analysis and design of a bridge model under course-defined constraints on materials, span length, cost, and load.</li>
+          <li>Applied static equilibrium, method of joints, and method of sections to calculate internal member forces and predict failure loads.</li>
+          <li>Built 3D and 2D parametric CAD models to validate analytical predictions against physical load testing.</li>
+          <li class="todo">→ Drop in your max load held vs. predicted, or class ranking, once you have it.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section class="sheet">
+    <div class="sheet-head"><span class="tag">04</span><h2>Leadership</h2><div class="dim-line"></div></div>
+    <div class="chiprow">
+      <div class="chip">
+        <div class="org">National Society of Black Engineers</div>
+        <div class="role">Secretary · May 2026–Present <span style="opacity:.7;">(prev. Publications &amp; PR Chair)</span></div>
+        <p>Manages meeting minutes, chapter communications, and records; organizes chapter events with the executive board.</p>
+      </div>
+      <div class="chip">
+        <div class="org">Society of Hispanic Professional Engineers</div>
+        <div class="role">Social Media Manager · May 2025–Present</div>
+        <p>Manages content calendars and performance spreadsheets; grew follower engagement and audience <span class="stat">+13.6%</span> in three months.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>DRAWN BY: K. HOLLINS-GREENE</span>
+    <span>SCALE: N.T.S.</span>
+    <span>REV: F</span>
+    <span><a href="mailto:khh24@pitt.edu">khh24@pitt.edu</a> · 774-223-2669</span>
+  </footer>
+
+</div>
+
+<script>
+  const html = document.documentElement;
+  const toggle = document.getElementById('modeToggle');
+  const optSheet = document.getElementById('opt-sheet');
+  const optBlueprint = document.getElementById('opt-blueprint');
+
+  function setMode(mode){
+    html.setAttribute('data-mode', mode);
+    optSheet.classList.toggle('active', mode === 'sheet');
+    optBlueprint.classList.toggle('active', mode === 'blueprint');
+  }
+  toggle.addEventListener('click', () => {
+    setMode(html.getAttribute('data-mode') === 'blueprint' ? 'sheet' : 'blueprint');
+  });
+  toggle.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle.click(); }
+  });
+  setMode('sheet');
+  document.body.classList.add('ready');
+</script>
+</body>
+</html>
